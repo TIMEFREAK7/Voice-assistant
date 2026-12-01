@@ -64,12 +64,26 @@ Microsoft David (SAPI, 16 kHz) speaking all 50 commands, biasing on, laptop CPU:
 | Engine | Usable | WER | Median latency |
 |---|---|---|---|
 | Cactus (Whistle) | 42/50 | 7.1% | 229 ms |
-| Whisper `base` | 49/50 | 0.6% | 1.2 s |
-| Whisper `small` | 49/50 | 0.6% | 3.7 s |
+| Whisper `base`, beam 5 | 49/50 | 0.6% | 1.1 s |
+| Whisper `base`, beam 1 | 49/50 | 0.3% | 1.0 s |
+| Whisper `base.en`, beam 5 | 48/50 | 1.6% | 1.2 s |
+| Whisper `base.en`, beam 1 | 46/50 | 3.6% | 1.3 s |
+| Whisper `small`, beam 5 | 49/50 | 0.6% | 3.7 s |
+| Whisper `distil-small.en`, beam 5 | 42/50 | 3.9% | 3.3 s |
+| Whisper `distil-small.en`, beam 1 | 40/50 | 4.5% | 3.2 s |
 
-Whisper hears far better (Cactus missed "Chrome", "PepsiCo delay claim", "bank statement"), but
-is 5 to 16 times slower. Still a synthetic voice: your own recordings decide. Results in
-`results_win_*.csv`. To regenerate the audio (no download):
+- Whisper hears far better than Cactus ("Chrome", "PepsiCo delay claim", "bank statement"), but
+  is 5 to 16 times slower.
+- **Use multilingual `base`, `--beam 1`.** Best score, fastest Whisper, and it can later take
+  Marathi and Hindi; the `.en` and `distil` models can't.
+- Beam size barely changes speed on short commands: Whisper pads every clip to 30 seconds, so
+  the encoder's fixed cost dominates. Only a smaller encoder (`tiny`) or a model without the
+  padding (Moonshine) would be much faster.
+- `distil-small.en` keeps the full `small` encoder, so it is as slow as `small`, and it mostly
+  ignored the keyword list (Primavira, Autokad, Larson and Tobrow).
+
+Still a synthetic voice: your own recordings decide. Results in `results_win_*.csv`.
+To regenerate the audio (no download):
 
 ```powershell
 Add-Type -AssemblyName System.Speech; md synth_win -Force | Out-Null

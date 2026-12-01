@@ -68,7 +68,7 @@ assert same_slot(norm("first of december"), norm("Remind me on 1 December about"
 assert same_slot(norm("15th"), norm("on the 15th")) and not same_slot(norm("odd"), norm("aadhaar"))
 
 
-def engine(name: str, model: str, keywords):
+def engine(name: str, model: str, keywords, beam: int = 5):
     """Return transcribe(audio16k) -> text for the chosen engine."""
     if name == "cactus":
         import cactus
@@ -78,7 +78,7 @@ def engine(name: str, model: str, keywords):
     hot = " ".join(keywords) if keywords else None  # Whisper's form of keyword biasing
     # vad_filter cuts silence, where Whisper tends to invent words
     return lambda audio: " ".join(s.text for s in m.transcribe(
-        audio, language="en", beam_size=5, hotwords=hot, vad_filter=True)[0])
+        audio, language="en", beam_size=beam, hotwords=hot, vad_filter=True)[0])
 
 
 def main():
@@ -86,10 +86,11 @@ def main():
     ap.add_argument("wav_dir", type=Path)
     ap.add_argument("--engine", choices=["cactus", "whisper"], default="cactus")
     ap.add_argument("--model", default="small", help="Whisper size: tiny, base, small, medium, large-v3-turbo")
+    ap.add_argument("--beam", type=int, default=5, help="Whisper guesses per sentence; 1 is faster")
     ap.add_argument("--no-bias", action="store_true")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
-    transcribe = engine(a.engine, a.model, None if a.no_bias else KEYWORDS)
+    transcribe = engine(a.engine, a.model, None if a.no_bias else KEYWORDS, a.beam)
 
     rows = list(csv.DictReader(open(HERE / "commands.csv")))
     results, refs, hyps = [], [], []
@@ -113,7 +114,7 @@ def main():
     n_ok = sum(x["usable"] for x in results)
     print(f"\nusable {n_ok}/{len(results)}  WER {jiwer.wer(refs, hyps):.1%}  "
           f"median {sorted(x['ms'] for x in results)[len(results)//2]}ms  bias={'off' if a.no_bias else 'on'}  "
-          f"engine={a.engine}{'/' + a.model if a.engine == 'whisper' else ''}")
+          f"engine={a.engine}{f'/{a.model}/beam{a.beam}' if a.engine == 'whisper' else ''}")
     for kind in ("open", "remind", "find", "dictate"):
         k = [x for x in results if x["kind"] == kind]
         if k:

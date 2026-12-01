@@ -1,0 +1,51 @@
+id,kind,expected,heard,usable,ms
+1,open,open chrome,Open Chrome,True,1097
+2,open,open excel,Open Excel,True,844
+3,open,open word,Open Word,True,877
+4,open,launch whatsapp,Launch WhatsApp,True,866
+5,open,open primavera,Open Primavera,True,897
+6,open,start notepad,Start Notepad,True,874
+7,open,open file explorer,Open File Explorer,True,974
+8,open,open outlook,Open Outlook,True,1068
+9,open,can you open spotify,Can you open Spotify?,True,1140
+10,open,open the calculator,Open the calculator.,True,1055
+11,open,open settings,Open Settings,True,1078
+12,open,open teams,Open Teams,True,1141
+13,open,open powerpoint,Open PowerPoint,True,1102
+14,open,launch autocad,Launch AutoCAD,True,1094
+15,open,open google maps,Open Google Maps,True,1145
+16,remind,remind me to call the contractor at 5,Remind me to call the contractor at 5.,True,1314
+17,remind,remind me to send the invoice tomorrow at 10 am,Remind me to send the invoice tomorrow at 10am,True,1390
+18,remind,set a reminder for next friday at 5 pm,Set a reminder for Next Friday at 5pm,True,1404
+19,remind,remind me in 20 minutes to check the oven,Remind me in 20 minutes to check the oven.,True,1488
+20,remind,remind me to pay the electricity bill on the 15th,Remind me to pay the electricity bill on the 15th.,True,1485
+21,remind,set a reminder for monday morning to email suresh,Set a reminder for Monday morning to email Suresh.,True,1358
+22,remind,remind me at 7 30 to leave for the site,Remind me at 7.30 to leave for the site.,True,1337
+23,remind,remind me tonight to take my medicine,Remind me tonight to take my medicine.,True,1200
+24,remind,remind me every day at 9 to check mail,Remind me every day at 9 to check mail.,True,1217
+25,remind,remind me in one hour to follow up with the client,Remind me in one hour to follow up with the client.,True,1182
+26,remind,set a reminder to renew the insurance next week,Set a reminder to renew the insurance next week.,True,1208
+27,remind,remind me on saturday to buy groceries,Remind me on Saturday to buy groceries.,True,1171
+28,remind,remind me at half past four to join the meeting,Remind me at half-past 4 to join the meeting.,True,1151
+29,remind,remind me tomorrow evening to call mom,Remind Me Tomorrow Evening To Call Mom,True,1208
+30,remind,remind me on the first of december about the tax filing,Remind me on 1 December about the tax filing.,True,1197
+31,find,find the pepsico delay claim,Find the PepsiCo delay claim.,True,1119
+32,find,find the file called ashoka delay claim,Find the file called Ashoka to lay claim.,False,1104
+33,find,search for the steel delivery letter,Search for the Steel Delivery Letter.,True,1124
+34,find,find my resume,Find My Resume,True,1050
+35,find,find the contractor's letter about the extension,Find the contractor's letter about the extension.,True,1145
+36,find,find the excel sheet with the site budget,Find the Excel sheet with the site budget.,True,1188
+37,find,where is the hotel booking pdf,Where is the hotel booking PDF?,True,1183
+38,find,find the photo of the aadhaar card,Find the photo of the Iodhar card.,False,1222
+39,find,find the presentation for the client meeting,Find the presentation for the client meeting.,True,1178
+40,find,find last month's bank statement,Find last month's bank statement.,True,1177
+41,find,search for the bill of quantities,Search for the Bill of Quantities.,True,1180
+42,find,find the drawing for the second floor,Find the drawing for the second floor.,True,1156
+43,find,find the minutes of meeting from tuesday,Find the minutes of meeting from Tuesday.,True,1168
+44,find,open the latest invoice from larsen and toubro,Open the latest invoice from Larsen and Toubro,True,1200
+45,find,find the notes about the variation order,Find the notes about the variation order.,True,1353
+46,dictate,take a note the concrete pour is delayed by two days,Take a note the concrete pour is delayed by two days.,True,1441
+47,dictate,note that the site inspection went well,Note that the site inspection went well.,True,1268
+48,dictate,type please send the revised schedule by thursday,Type please send the revised schedule by Thursday.,True,1392
+49,dictate,save a note call the architect about the facade,Save a note call the architect about the facade.,True,1361
+50,dictate,write the payment for the third bill is still pending,Write the payment for the third bill is still pending.,True,1199
