@@ -16,6 +16,11 @@ $env:CACTUS_TELEMETRY="0"; $env:DO_NOT_TRACK="1"
 .venv\Scripts\python score.py mine --no-bias # how much keyword biasing helps you
 ```
 
+**Or record on the phone** (the app's real target): open https://timefreak7.github.io/checkin-app/record.html
+in Chrome, record all 50, tap **Download zip**, move `voice-test.zip` to the laptop (USB or Google Drive,
+not WhatsApp), and unzip it here: it creates `mine/01.wav` … `mine/50.wav`. Then run the two `score.py`
+lines above.
+
 The first `score.py` run downloads the engine and Whistle (about 20 MB) from Hugging Face.
 Record in your normal room, at your normal distance and speed. Don't re-record a command because
 Whistle got it wrong: that would bias the score.
