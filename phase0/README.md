@@ -23,6 +23,21 @@ Whistle got it wrong: that would bias the score.
 Then commit `mine/` and `results_mine.csv`. The recordings become the regression set for every
 later build and model pack.
 
+### Second engine: Whisper
+
+`score.py --engine whisper` runs OpenAI's Whisper through faster-whisper (no PyTorch). `--model`
+picks the size: `tiny`, `base`, `small` (default), `medium`, `large-v3-turbo`. Same keywords, same
+pass mark, so the two engines compare like for like.
+
+```powershell
+.venv\Scripts\pip install faster-whisper
+$env:HF_HOME="models\hf"   # keep model downloads on the SSD (gitignored)
+.venv\Scripts\python score.py mine --engine whisper --model base --out results_mine_whisper_base.csv
+```
+
+On the SSD (exFAT), `uv venv` fails linking its own Python. Point it at the interpreter directly:
+`uv venv .venv --python <tools>\uv\python\cpython-3.12.*\python.exe`.
+
 ## Also part of phase 0, with no code
 
 - Play `synth_af/voice_sample_reply.wav` (Kokoro). Is the voice acceptable?
@@ -41,6 +56,28 @@ Kokoro's American voice through Whistle on a 4-core Linux CPU:
 This proves the pipeline runs. It says nothing about your accent: a clean synthetic voice is the
 easy case. "Aadhaar" failed even with biasing ("odd hard card"), so Indian proper nouns are the
 first thing to watch in your own run.
+
+### Cactus vs Whisper (Windows' built-in voice, 01-12-2026)
+
+Microsoft David (SAPI, 16 kHz) speaking all 50 commands, biasing on, laptop CPU:
+
+| Engine | Usable | WER | Median latency |
+|---|---|---|---|
+| Cactus (Whistle) | 42/50 | 7.1% | 229 ms |
+| Whisper `base` | 49/50 | 0.6% | 1.2 s |
+| Whisper `small` | 49/50 | 0.6% | 3.7 s |
+
+Whisper hears far better (Cactus missed "Chrome", "PepsiCo delay claim", "bank statement"), but
+is 5 to 16 times slower. Still a synthetic voice: your own recordings decide. Results in
+`results_win_*.csv`. To regenerate the audio (no download):
+
+```powershell
+Add-Type -AssemblyName System.Speech; md synth_win -Force | Out-Null
+$s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$fmt = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(16000, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
+Import-Csv commands.csv | % { $s.SetOutputToWaveFile(("$PWD\synth_win\{0:D2}.wav" -f [int]$_.id), $fmt); $s.Speak($_.text) }
+$s.SetOutputToNull()
+```
 
 ## Findings for the build
 
