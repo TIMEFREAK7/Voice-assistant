@@ -20,8 +20,9 @@ The first `score.py` run downloads the engine and Whistle (about 20 MB) from Hug
 Record in your normal room, at your normal distance and speed. Don't re-record a command because
 Whistle got it wrong: that would bias the score.
 
-Then commit `mine/` and `results_mine.csv`. The recordings become the regression set for every
-later build and model pack.
+Keep `mine/` on the SSD (it's gitignored: this repo is public and the recordings are your voice).
+Commit only `results_mine*.csv`. The recordings become the regression set for every later build
+and model pack.
 
 ### Second engine: Whisper
 
