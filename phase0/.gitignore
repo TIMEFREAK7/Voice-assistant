@@ -6,3 +6,4 @@ synth_af/[0-9]*.wav
 synth_win/
 # your own voice: this repo is public, so recordings stay on the SSD only
 mine/
+mine*/
